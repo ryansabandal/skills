@@ -14,6 +14,7 @@ Perform a **strictly read-only, lock-free, evidence-first audit** of uncommitted
 
 ## Guardrails
 
+- **Independent session:** If this session made any of the changes under review, say so before you start, suggest a fresh session, and stop. Review here only if the user then says to.
 - **Strictly static & lock-free:** Never edit files, stage/unstage, stash, clean, switch branches, commit, or run builds, linters, or test suites unless the user explicitly asks to execute a check. Always pass `--no-optional-locks` on `git` queries (`git --no-optional-locks -C <worktree> ...`) so inspecting a live worktree never touches `.git/index`, writes caches (`__pycache__`), or races with another active agent session. If a permission rule denies a command, keep the flag: rerun each `git --no-optional-locks -C <worktree> ...` query as its own plain command, without `cd`, shell variables, or loops.
 - **Resolve the exact worktree first:**
   - If given a directory path (or none, defaulting to the current workspace), resolve its top level via `git --no-optional-locks -C <path> rev-parse --show-toplevel`.
