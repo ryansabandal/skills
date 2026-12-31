@@ -2,7 +2,7 @@
 
 Checks the setup of your coding agent for bloat, contradictions and faults. It changes nothing.
 
-The setup, or harness, is everything that steers the agent: instruction files such as `AGENTS.md`, rules, skills, subagents, MCP servers, plugins, permissions and hooks.
+The setup, or agent harness, is everything that steers the agent: instruction files such as `AGENTS.md`, rules, skills, subagents, MCP servers, plugins, permissions and hooks. The skill is not related to the Harness CI/CD platform.
 
 ## When to use it
 
@@ -95,3 +95,4 @@ A report in two parts:
 ## Related
 
 - [`SKILL.md`](SKILL.md) holds the full instructions that the agent follows.
+- The name and the idea were inspired by the `harness-audit` command in Claude Code. This skill is independent work, and Anthropic does not endorse it.
