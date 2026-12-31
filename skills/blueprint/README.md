@@ -14,7 +14,7 @@ With Node.js 22.20 or later, run:
 npx skills add ryansabandal/skills --skill blueprint -g
 ```
 
-The [`skills` tool](https://github.com/vercel-labs/skills) asks which agents to install for. If yours is not under "Universal", select it in the list, for example Claude Code. `-g` installs for all your projects. Leave it out to install only in the current one.
+The [`skills` tool](https://github.com/vercel-labs/skills) asks which agents to install for. If yours is not named after "Selected:", type its name to find it, and press Space to add it. `-g` installs for all your projects. Leave it out to install only in the current one.
 
 It installs the version that is on GitHub. To get a newer one later, run `npx skills update blueprint`. The tool sends anonymous usage data, unless you set `DISABLE_TELEMETRY=1`.
 
@@ -29,7 +29,7 @@ mkdir -p ~/.agents/skills
 ln -s "$PWD/skills/blueprint" ~/.agents/skills/
 ```
 
-[Many agents](https://agentskills.io/client-implementation/adding-skills-support) load skills from `~/.agents/skills`. If yours uses another folder, put that folder in both commands. Your agent's documentation says which one it uses.
+[Many agents](https://agentskills.io/client-implementation/adding-skills-support) load skills from `~/.agents/skills`. Claude Code uses `~/.claude/skills`. If your agent uses another folder than `~/.agents/skills`, put that folder in both commands. Your agent's documentation says which one it uses.
 
 Keep the cloned folder, because the installed skill is a link to it. If `ln` says `File exists`, something is already installed under that name. Remove it first if you want to replace it.
 
