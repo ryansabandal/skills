@@ -1,6 +1,6 @@
 # skills
 
-Reusable skills for daily work with a coding agent, such as Claude Code, Codex or Cursor.
+Reusable skills for daily work with a coding agent, such as Claude Code, Codex, Cursor or Google Antigravity.
 
 A skill is a folder of instructions that your agent loads when it needs them. You install it once. Then you start it with a short command, and do not have to explain the same way of working again in every session.
 
@@ -30,7 +30,7 @@ You need a coding agent that supports skills, and Node.js 22.20 or later. To che
    ```
 
 2. Select the skills that you want. Press Space to select and Enter to confirm.
-3. Check the agents after "Selected:". If yours is missing, type its name to find it, and press Space to add it. Press Enter to confirm.
+3. Check the agents after "Selected:". If yours is missing, type its name to find it, and press Space to add it. For Google Antigravity, select `Antigravity`: its folder works in the app, the CLI and the IDE. Press Enter to confirm.
 4. Confirm the installation. The tool shows where it installed each skill.
 5. If the tool offers to install `find-skills`, you can say no. It is not part of this repository.
 6. Start a new session in your agent, so that it finds the skills.
@@ -52,7 +52,7 @@ A skill steers an agent that can read and change your files. Read its `SKILL.md`
 Start with `blueprint`. It works in any project, needs no preparation and tells the agent to change no code.
 
 1. Open your agent in one of your projects.
-2. Type the command, then your idea in a sentence or two. In Claude Code:
+2. Type the command, then your idea in a sentence or two. In Claude Code or Antigravity:
 
    ```text
    /blueprint Let users export their order history as a CSV file
@@ -87,7 +87,7 @@ Use `prep-compact` whenever a session gets long, and `harness-audit` when you ch
 
 ## Use them in your own way
 
-The examples here are a start, not a limit. If what a skill does fits your task, try it, also outside of code. Some ideas, which have not all been tested:
+The examples here are a start, not a limit. If what a skill does fits your task, try it, also outside of code. Some ideas, each tried on a small test project:
 
 | Skill | Another way to use it |
 |---|---|
@@ -95,8 +95,8 @@ The examples here are a start, not a limit. If what a skill does fits your task,
 | `plan-review` | Check a migration or rollback plan against the scripts and configuration in your repository |
 | `diff-review` | Check edits to documentation or infrastructure code before you commit them |
 | `document` | Write an onboarding guide, a handover or a record of a decision |
-| `harness-audit` | Check a skill that you wrote before you share it, once it is in your agent's skills folder |
-| `prep-compact` | Save where you are before you stop for the day |
+| `harness-audit` | Check a skill that you wrote before you share it. Put it in your agent's skills folder in the project, and name that folder when you start |
+| `prep-compact` | Save where you are before you stop for the day. The next day, paste the text it gave you into a new session |
 
 Found a good one? [Open an issue](https://github.com/ryansabandal/skills/issues) and tell us, so that others can use it too.
 
@@ -127,6 +127,8 @@ Use this if you want to edit the skills, or do not have Node.js. Run the command
    mkdir -p ~/.claude/skills
    ln -s "$PWD/skills/blueprint" ~/.claude/skills/
    ```
+
+   For [Antigravity](https://antigravity.google/docs/skills), use `~/.gemini/config/skills` in both commands.
 
    [Many other agents](https://agentskills.io/client-implementation/adding-skills-support) load skills from `~/.agents/skills`. For those, use that folder in both commands. Your agent's documentation says which folder it uses.
 

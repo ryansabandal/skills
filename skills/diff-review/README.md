@@ -18,7 +18,7 @@ npx skills add ryansabandal/skills --skill diff-review -g
 
 The [`skills` tool](https://github.com/vercel-labs/skills) asks which agents to install for. If yours is not named after "Selected:", type its name to find it, and press Space to add it. `-g` installs for all your projects. Leave it out to install only in the current one.
 
-It installs the version that is on GitHub. To get a newer one later, run `npx skills update diff-review`. The tool sends anonymous usage data, unless you set `DISABLE_TELEMETRY=1`.
+It installs the version that is on GitHub. To get a newer one later, run `npx skills update diff-review -g`, with `-p` in place of `-g` if you installed in one project only. The tool sends anonymous usage data, unless you set `DISABLE_TELEMETRY=1`.
 
 The skill is written for any coding agent, but it has not been tested with all of them.
 
