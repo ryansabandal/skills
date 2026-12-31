@@ -1,5 +1,11 @@
 # skills
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.png">
+  <img alt="skills: reusable skills for coding agents showing the delivery workflow (/blueprint, /plan-review, /diff-review, /document) and session and setup guardrails (/prep-compact, /harness-audit)" src="assets/banner-light.png">
+</picture>
+
 Reusable skills for daily work with a coding agent, such as Claude Code, Codex, Cursor or Google Antigravity.
 
 A skill is a folder of instructions that your agent loads when it needs them. You install it once. Then you start it with a short command, and do not have to explain the same way of working again in every session.
@@ -84,6 +90,20 @@ Each skill works on its own. For a larger change, you can use them in this order
 The two reviews need a fresh session because an agent that wrote the work can carry the same assumptions into the review. Name the plan or ticket when you start, because the new session cannot see your earlier conversation.
 
 Use `prep-compact` whenever a session gets long, and `harness-audit` when you change your agent's setup or move to a newer model.
+
+### Try the idea first
+
+If you are not sure that the idea is worth building, ask your agent for a throwaway prototype after step 1. This needs no skill. In a test with Claude Code on four tickets, this plain request passed the same checks as a skill written for the job:
+
+```text
+Build only the happy path of <ticket file> as a throwaway prototype in a separate git worktree. Change nothing in this folder.
+```
+
+A git worktree is a second folder with its own copy of the project's files, so your own folder stays as it is. The prototype shows only the normal case. It proves nothing about bad input or about the risks that the ticket names, so try it, decide, and never merge it. Then delete it, in the same session or in a new one:
+
+```text
+Delete the throwaway prototype for <ticket file> and everything it created.
+```
 
 ## Use them in your own way
 
